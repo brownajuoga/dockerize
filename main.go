@@ -78,27 +78,27 @@ func generateHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	text := r.FormValue("text")
-	text = strings.ReplaceAll(text, "\\n", "\n")
-	fmt.Println(text)
-	
+	text = strings.ReplaceAll(text, "\r\n", "\n") // Handle Windows line endings
 	banner := r.FormValue("banner")
 
-	if text == "" {
+	if text == "" {//400
 		tmpl.Execute(w, map[string]interface{}{"Error": "Text cannot be empty"})
 		return
 	}
-	
+
 	result, err := ascii.Generate(text, banner)
 	if err != nil {
 		tmpl.Execute(w, map[string]interface{}{"Error": err.Error()})
 		return
 	}
 
-	// Convert result slice to single string for HTML display
+	// Convert to HTML-friendly format
 	resultStr := ""
 	for _, line := range result {
-		resultStr += line + "\n"
+		// Replace spaces with &nbsp; for HTML display
+		htmlLine := strings.ReplaceAll(line, " ", "&nbsp;")
+		resultStr += htmlLine + "<br>"
 	}
 
-	tmpl.Execute(w, map[string]interface{}{"Result": resultStr})
+	tmpl.Execute(w, map[string]interface{}{"Result": template.HTML(resultStr)})
 }
