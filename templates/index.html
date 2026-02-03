@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ASCII Art Generator</title>
+    <style>
+        pre { font-family: monospace; }
+    </style>
+</head>
+<body>
+    <h1>ASCII Art Generator</h1>
+
+    <form method="POST" action="/ascii-art">
+        <label>Text:</label><br>
+        <input type="text" name="text" required><br><br>
+
+        <label>Banner:</label><br>
+        <input type="radio" name="banner" value="standard" checked> Standard<br>
+        <input type="radio" name="banner" value="shadow"> Shadow<br>
+        <input type="radio" name="banner" value="thinkertoy"> Thinkertoy<br><br>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    {{if .Art}}
+    <h2>Result:</h2>
+    <pre>{{range .Art}}{{.}}
+{{end}}</pre>
+    {{end}}
+
+    {{if .Err}}
+    <p style="color:red">{{.Err}}</p>
+    {{end}}
+</body>
+</html>
