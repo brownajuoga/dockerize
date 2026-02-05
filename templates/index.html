@@ -65,7 +65,7 @@
 <body>
     <h1>ASCII ART GENERATOR</h1>
     
-    <form action="/generate" method="POST">
+    <form action="/ascii-art" method="POST">
         <textarea name="text" placeholder="Enter text to convert..." required>{{if .Text}}{{.Text}}{{end}}</textarea>
         
         <div class="banner-options">
@@ -88,6 +88,5 @@
     {{end}}
     
     <hr>
-    <p><strong>CLI Usage:</strong> ./ascii-art "your text" banner-name</p>
 </body>
 </html>

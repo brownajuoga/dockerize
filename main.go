@@ -1,7 +1,7 @@
 package main
 
 import (
-	"ascii-art/ascii"
+	"learn.zone01kisumu.ke/git/aochuka/ascii-art/ascii"
 	"fmt"
 	"os"
 	"net/http"
@@ -13,7 +13,7 @@ var tmpl *template.Template
 func main() {
 	// Load HTML template
 	var err error
-	tmpl, err = template.ParseFiles("index.html")
+	tmpl, err = template.ParseFiles("templates/index.html")
 	if err != nil {
 		fmt.Println("Error loading template:", err)
 		os.Exit(1)
@@ -102,3 +102,9 @@ func generateHandler(w http.ResponseWriter, r *http.Request) {
 
 	tmpl.Execute(w, map[string]interface{}{"Result": template.HTML(resultStr)})
 }
+
+
+
+
+
+
