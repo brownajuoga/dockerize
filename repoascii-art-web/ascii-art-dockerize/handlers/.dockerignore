@@ -1,0 +1,20 @@
+# Ignore git files
+.git
+.gitignore
+
+# Ignore Docker files
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Ignore development files
+README.md
+*.log
+tmp/
+vendor/
+
+# Ignore test files
+*_test.go
+
+# Ignore binaries
+ascii-art-web
